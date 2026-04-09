@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vihaan Shringi — Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --border: #e5e7eb;
+      --text: #111827;
+      --text-muted: #6b7280;
+      --accent: #2563eb;
+      --accent-light: #eff6ff;
+      --tag-bg: #f3f4f6;
+      --tag-text: #374151;
+      --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-lg: 0 4px 24px rgba(0,0,0,0.08);
+      --toggle-bg: #e5e7eb;
+      --toggle-knob: #ffffff;
+    }
+    [data-theme="dark"] {
+      --bg: #0f1117;
+      --bg-secondary: #1a1d27;
+      --border: #2d3148;
+      --text: #f1f5f9;
+      --text-muted: #8b92a9;
+      --accent: #60a5fa;
+      --accent-light: #1e2d4a;
+      --tag-bg: #1e2235;
+      --tag-text: #a5b4d0;
+      --shadow: 0 1px 3px rgba(0,0,0,0.3);
+      --shadow-lg: 0 4px 24px rgba(0,0,0,0.4);
+      --toggle-bg: #2563eb;
+      --toggle-knob: #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.2s, color 0.2s;
+      min-height: 100vh;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(8px);
+    }
+    .topbar-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .pdf-link {
+      font-size: 13px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 5px 12px;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .pdf-link:hover { background: var(--accent); color: #fff; }
+
+    /* Toggle */
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-track {
+      width: 40px;
+      height: 22px;
+      background: var(--toggle-bg);
+      border-radius: 999px;
+      position: relative;
+      transition: background 0.2s;
+    }
+    .toggle-knob {
+      width: 16px;
+      height: 16px;
+      background: var(--toggle-knob);
+      border-radius: 50%;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    [data-theme="dark"] .toggle-knob { transform: translateX(18px); }
+    .toggle-icon { font-size: 14px; }
+
+    /* Layout */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* Header */
+    .header { text-align: center; margin-bottom: 40px; }
+    .header h1 {
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .header .tagline {
+      font-size: 15px;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-bottom: 16px;
+      letter-spacing: 0.03em;
+    }
+    .header .contacts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 16px;
+      font-size: 13.5px;
+    }
+    .header .contacts a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.15s;
+    }
+    .header .contacts a:hover { opacity: 0.75; }
+    .header .contacts span { color: var(--text-muted); }
+
+    /* Sections */
+    .section { margin-bottom: 36px; }
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Entry */
+    .entry { margin-bottom: 20px; }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 2px;
+    }
+    .entry-org {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .entry-date {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    .entry-role {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 6px;
+    }
+    .entry-role .location { font-style: normal; }
+    .entry ul {
+      list-style: none;
+      padding: 0;
+    }
+    .entry ul li {
+      font-size: 13.5px;
+      color: var(--text);
+      padding-left: 16px;
+      position: relative;
+      margin-bottom: 4px;
+      line-height: 1.55;
+    }
+    .entry ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 11px;
+      top: 2px;
+    }
+
+    /* Project entry extras */
+    .project-link {
+      font-size: 12px;
+      color: var(--accent);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      transition: opacity 0.15s;
+    }
+    .project-link:hover { opacity: 0.7; }
+    .project-award {
+      font-size: 12px;
+      color: #f59e0b;
+      font-weight: 600;
+      background: rgba(245,158,11,0.1);
+      padding: 1px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .tech-stack {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 5px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Skills */
+    .skills-grid { display: flex; flex-direction: column; gap: 10px; }
+    .skill-row { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+    .skill-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      min-width: 130px;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag {
+      font-size: 12px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      padding: 2px 9px;
+      border-radius: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      transition: background 0.15s;
+    }
+
+    /* Divider */
+    hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+    @media (max-width: 600px) {
+      .container { padding: 32px 16px 60px; }
+      .header h1 { font-size: 28px; }
+      .entry-header { flex-direction: column; }
+      .skill-label { min-width: 100%; }
+      .topbar-name { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <span class="topbar-name">Vihaan Shringi</span>
+    <div class="topbar-right">
+      <a class="pdf-link" href="https://github.com/v1hns/resume/raw/main/Vihaan_Shringi_Resume.docx%20(3).pdf" target="_blank">Download PDF</a>
+      <label class="theme-toggle" for="theme-checkbox" aria-label="Toggle dark mode">
+        <span class="toggle-icon">☀️</span>
+        <div class="toggle-track">
+          <div class="toggle-knob"></div>
+        </div>
+        <span class="toggle-icon">🌙</span>
+      </label>
+      <input type="checkbox" id="theme-checkbox" style="display:none" />
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>Vihaan Shringi</h1>
+      <p class="tagline">Founder &nbsp;·&nbsp; ML Engineer &nbsp;·&nbsp; Agentic Systems</p>
+      <div class="contacts">
+        <a href="mailto:vihaans@andrew.cmu.edu">vihaans@andrew.cmu.edu</a>
+        <span>·</span>
+        <a href="tel:4254770441">(425) 477-0441</a>
+        <span>·</span>
+        <a href="https://github.com/v1hns" target="_blank">github.com/v1hns</a>
+        <span>·</span>
+        <a href="https://linkedin.com/in/vhn1s" target="_blank">linkedin.com/in/vhn1s</a>
+        <span>·</span>
+        <span>Bellevue, WA</span>
+      </div>
+    </header>
+
+    <!-- Education -->
+    <section class="section">
+      <h2 class="section-title">Education</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-org">Carnegie Mellon University</span>
+          <span class="entry-date">Expected May 2030</span>
+        </div>
+        <div class="entry-role">B.S. Computer Science &nbsp;·&nbsp; GPA 4.0 / 4.0 &nbsp;·&nbsp; Completed 1 term (Summer 2024) prior to enrollment</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-org">Stanford University — Summer Session</span>
+          <span class="entry-date">Summer 2025</span>
+        </div>
+        <div class="entry-role">Accredited Undergraduate Coursework &nbsp;·&nbsp; DATASCI 112 (Principles of Data Science) &nbsp;·&nbsp; STATS 191 (Introduction to Applied Statistics)</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-org">Carnegie Mellon University — Summer Session</span>
+          <span class="entry-date">Summer 2024</span>
+        </div>
+        <div class="entry-role">Accredited Undergraduate Coursework &nbsp;·&nbsp; 15-112 (Fundamentals of Programming) &nbsp;·&nbsp; 36-200 (Reasoning with Data)</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-org">Interlake High School</span>
+          <span class="entry-date">Class of 2026</span>
+        </div>
+        <div class="entry-role">GPA 3.96 &nbsp;·&nbsp; ACT 36/36 &nbsp;·&nbsp; AP Scholar with Distinction &nbsp;·&nbsp; 5/5: AP CS A, Stats, Physics, Physics C, Calc BC &nbsp;·&nbsp; IB Analysis HL 7/7</div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section">
+      <h2 class="section-title">Experience</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-org">AI Valley</span>
+          <span class="entry-date">Dec 2025 – Present</span>
+        </div>
+        <div class="entry-role">Director of Expansion &nbsp;·&nbsp; Remote</div>
+        <ul>
+          <li>7,000+ member AI builder network; managing expansion into new cities, universities, and enterprise systems.</li>
+          <li>Sourced and closed partnerships with OpenAI, Google, AWS, AMD, MBZUAI, MiniMax, Plug and Play, Hanwha AI, IFM.</li>
+          <li>Building ML tooling and contributing applied AI projects within the community.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-org">OncoScan AI</span>
+          <span class="entry-date">2025 – Present</span>
+        </div>
+        <div class="entry-role">Founder, CEO & CTO &nbsp;·&nbsp; Bellevue, WA</div>
+        <ul>
+          <li>Founded at 17 — ML-powered oral cancer detection model; patent pending, incubated, AWS-credited.</li>
+          <li>Co-developed with leading oncology researchers in India; incubated and scaling nationally across the Indian healthcare market.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-org">Institute for Systems Biology — Baliga Lab</span>
+          <span class="entry-date">2025 – Present</span>
+        </div>
+        <div class="entry-role">ML Research Intern &nbsp;·&nbsp; Seattle, WA</div>
+        <ul>
+          <li>Conducted computational biology research at a Nobel Prize-winning lab (Baliga Lab, ISB).</li>
+          <li>Built diagnostic ML models for HIV and preeclampsia using limma DEG analysis, logistic regression, PCA, and ROC evaluation on dataset GSE149440.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-org">The Uplift Network</span>
+          <span class="entry-date">2024 – 2025</span>
+        </div>
+        <div class="entry-role">Founder &nbsp;·&nbsp; Bellevue, WA</div>
+        <ul>
+          <li>Grew CS education platform to 3,000+ students and 25+ instructors, serving low-income communities.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-org">TopStep</span>
+          <span class="entry-date">2025</span>
+        </div>
+        <div class="entry-role">Funded Trader — Individual Contractor &nbsp;·&nbsp; Remote</div>
+        <ul>
+          <li>Managing a $150K funded account via TopStep's express program; applying quantitative strategy to live markets.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section">
+      <h2 class="section-title">Projects</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-org">really.ai — Autonomous Real Estate Superconnector</span>
+          <a class="project-link" href="https://github.com/v1hns/really.ai" target="_blank">github.com/v1hns/really.ai</a>
+        </div>
+        <div class="tech-stack">Python · FastAPI · VAPI · OpenAI · Twilio · WhatsApp Cloud API · SQLite/Postgres</div>
+        <ul>
+          <li>End-to-end autonomous matching pipeline: user submits phone → AI voice call (VAPI) → structured intake → compatibility scoring (location 40%, budget 35%, type 25%) → SMS consent → bilateral number exchange. Zero human in the loop.</li>
+          <li>Submitted as part of a YC Startup School application; v2 built in an agentic Claude Code session.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-org">Sentinent — Real-Time Sentiment Intelligence Trading Platform</span>
+          <span class="entry-date" style="color: var(--accent); font-weight:500;">In Progress</span>
+        </div>
+        <div class="tech-stack">Python · MiroFish/OASIS · OpenAI GPT-4o · Supabase Postgres · Redis · TradingView Lightweight Charts · NewsAPI</div>
+        <ul>
+          <li>Swarm-intelligence trading signal platform using MiroFish (OASIS-based) as the predictive simulation layer — agents reason over live sentiment data to generate trading signals.</li>
+          <li>Multi-layered memory architecture: Redis pub/sub for real-time signal streaming, Supabase Postgres for signal history, vector embeddings for semantic sentiment retrieval.</li>
+          <li>GPT-4o/GPT-4o-mini reasoning layer synthesizes news signals → swarm state → position recommendations with full explainability.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-org">Brain Stroke Classifier — 3D CNN on CT Scans</span>
+          <span class="project-award">1st Place — WA State Science & Engineering Fair</span>
+        </div>
+        <div class="tech-stack">Python · PyTorch · 3D CNN · Medical Imaging</div>
+        <ul>
+          <li>3D convolutional neural network classifying volumetric CT scans as stroke-susceptible or not; 2-year independent research project, state-level science fair winner.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-row">
+          <span class="skill-label">Languages</span>
+          <div class="skill-tags">
+            <span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">R</span><span class="tag">SQL</span><span class="tag">C++</span><span class="tag">Java</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">ML / AI</span>
+          <div class="skill-tags">
+            <span class="tag">PyTorch</span><span class="tag">JAX</span><span class="tag">HuggingFace</span><span class="tag">Diffusers</span><span class="tag">PEFT/LoRA</span><span class="tag">vLLM</span><span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">LlamaIndex</span><span class="tag">XGBoost</span><span class="tag">scikit-learn</span><span class="tag">CNNs (2D/3D)</span><span class="tag">SSMs/Mamba</span><span class="tag">JEPA</span><span class="tag">DreamerV3</span><span class="tag">Flash Attention</span><span class="tag">ONNX</span><span class="tag">OpenCV</span><span class="tag">W&B</span><span class="tag">MLflow</span><span class="tag">DeepSpeed</span><span class="tag">Triton</span><span class="tag">limma</span><span class="tag">Pandas</span><span class="tag">NumPy</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Agentic / APIs</span>
+          <div class="skill-tags">
+            <span class="tag">OpenAI API</span><span class="tag">Anthropic API</span><span class="tag">VAPI</span><span class="tag">Claude Code</span><span class="tag">MCP</span><span class="tag">Cursor</span><span class="tag">MiroFish</span><span class="tag">Twilio</span><span class="tag">WhatsApp Cloud API</span><span class="tag">Whisper/TTS</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Infra / Stack</span>
+          <div class="skill-tags">
+            <span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">Atlas Vector Search</span><span class="tag">SQLite</span><span class="tag">Railway</span><span class="tag">Render</span><span class="tag">ngrok</span><span class="tag">Docker</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const html = document.documentElement;
+    const checkbox = document.getElementById('theme-checkbox');
+
+    // Load saved preference
+    const saved = localStorage.getItem('theme');
+    if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      html.setAttribute('data-theme', 'dark');
+      checkbox.checked = true;
+    }
+
+    document.querySelector('.theme-toggle').addEventListener('click', () => {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      localStorage.setItem('theme', isDark ? 'light' : 'dark');
+    });
+  </script>
+</body>
+</html>
